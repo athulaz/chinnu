@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>My Valentine💖</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Poppins", sans-serif;
+        padding: 20px;
+      }
+
+      .card {
+        background: #fff;
+        padding: 30px 20px 50px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 360px;
+        position: relative; /* 👈 boundary */
+        overflow: hidden;
+      }
+
+      h1 {
+        color: #ff4d6d;
+        margin-bottom: 10px;
+        font-size: 1.8rem;
+      }
+
+      p {
+        color: #555;
+        margin-bottom: 25px;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      button {
+        padding: 12px 22px;
+        font-size: 16px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      #yesBtn {
+        background: #ff4d6d;
+        color: white;
+      }
+
+      #noBtn {
+        background: #ccc;
+        color: #333;
+        position: relative;
+        user-select: none;
+      }
+
+      .shy-text {
+        margin-top: 18px;
+        font-size: 14px;
+        color: #ff4d6d;
+      }
+
+      .gif {
+        width: 100%;
+        max-width: 220px;
+        margin-top: 20px;
+        border-radius: 15px;
+      }
+      .main-img {
+  width: 270px;
+  height: 150px;
+  object-fit: cover;
+  
+  margin: 0 auto 10px;
+  display: block;
+}
+.main-img2 {
+  width: 180px;
+  height: 180px;
+
+  object-fit: cover;
+  display: block;
+  margin: 10px auto;
+
+}
+
+    </style>
+
+    
+  </head>
+
+  <body>
+    <audio id="noSound" preload="auto">
+       <source
+        src="https://www.myinstants.com/media/sounds/windows-error.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <audio id="yesSound" preload="auto">
+      <source
+        src="https://www.myinstants.com/media/sounds/tadaa.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <div class="card" id="card">
+      <img src="./love.jpeg" alt="Love" class="main-img" />
+<h1>💕</h1>
+
+      <p>Will you be my Valentine Chinnu?</p>
+
+      <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 🙈</button>
+      </div>
+
+      <div class="shy-text">"No" seems a bit shy </div>
+    </div>
+
+    <script>
+      const noBtn = document.getElementById("noBtn");
+      const card = document.getElementById("card");
+      const noSound = document.getElementById("noSound");
+      const yesSound = document.getElementById("yesSound");
+      const yesBtn = document.getElementById("yesBtn");
+
+      function moveNoButton() {
+        noSound.currentTime = 0;
+        noSound.play();
+
+        const cardRect = card.getBoundingClientRect();
+        const btnRect = noBtn.getBoundingClientRect();
+
+        const padding = 20;
+
+        const maxX = cardRect.width - btnRect.width - padding;
+        const maxY = cardRect.height - btnRect.height - padding;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      }
+
+      noBtn.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") moveNoButton();
+      });
+
+      noBtn.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "touch") {
+          e.preventDefault();
+          moveNoButton();
+        }
+      });
+
+      yesBtn.addEventListener("click", () => {
+        yesSound.currentTime = 0;
+        yesSound.play();
+
+        card.innerHTML = `
+          <h1>YAYYYY 🎉</h1><p>You just made my day 🥰
+            I love you so much chinnu. </p>          <img class="gif"
+            src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExend3Y3BtNnUzbWQ0MGNoZzFoa2NvdG1vMjBlY2Y2bTNwanhwYXpkMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/T70hpBP1L0N7U0jtkq/giphy.gif" />
+          <img src="./love2.jpeg" alt="Us" class="main-img2" />
+          
+
+        `;
+      });
+    </script>
+  </body>
+</html>
+
+
